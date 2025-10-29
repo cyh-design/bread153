@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>행복빵집 — 쉬운 제과·제빵 쇼핑</title>
+
+<!-- 기본 스타일: 큰 타이포, 충분한 대비, 큰 버튼 -->
+<style>
+  :root{
+    --bg:#fff9f2;
+    --card:#ffffff;
+    --accent:#b85a2b; /* 따뜻한 빵색, 대비 체크 필요 */
+    --accent-contrast:#ffffff;
+    --text:#222;
+    --muted:#555;
+    --large-font:18px;
+  }
+  html { font-size: 100%; }
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Arial", sans-serif;
+    font-size: var(--large-font);
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    line-height:1.6;
+  }
+
+  /* Skip link for screenreader & keyboard users */
+  .skip-link{
+    position:absolute;
+    left:-999px;
+    top:auto;
+    width:1px;height:1px;
+    overflow:hidden;
+  }
+  .skip-link:focus{
+    left:10px; top:10px; width:auto; height:auto; padding:8px 12px;
+    background:#000; color:#fff; z-index:9999; border-radius:4px;
+  }
+
+  header{
+    background:linear-gradient(90deg,#fff,#fffefc);
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-bottom:2px solid #f2e7df;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-weight:700; font-size:1.25rem;
+  }
+  .logo img{ width:56px; height:56px; border-radius:8px; object-fit:cover; }
+
+  /* Header right actions */
+  .hdr-actions{ margin-left:auto; display:flex; gap:8px; align-items:center;}
+  .call-btn, .access-btn{
+    background:var(--accent); color:var(--accent-contrast);
+    padding:10px 14px; border-radius:8px; border:none;
+    font-size:1rem; cursor:pointer; min-width:120px;
+  }
+  .access-btn{ background:#444; min-width:48px; padding:8px; border-radius:6px; }
+
+  /* Search */
+  .search-wrap{ width:100%; display:flex; justify-content:center; padding:18px; }
+  .search{
+    width:100%; max-width:760px; display:flex; gap:8px; align-items:center;
+  }
+  .search input{
+    flex:1; padding:14px 16px; border-radius:10px; border:2px solid #e7d7c8;
+    font-size:1.05rem;
+  }
+  .search button{
+    padding:14px 18px; border-radius:10px; background:var(--accent); color:var(--accent-contrast);
+    border:none; font-size:1.05rem; cursor:pointer;
+  }
+
+  main { padding:20px; max-width:1100px; margin:0 auto; }
+  .hero{
+    display:flex; gap:18px; align-items:center; background:var(--card);
+    padding:18px; border-radius:12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .hero img{ width:220px; height:140px; border-radius:10px; object-fit:cover; }
+  .hero .txt h1{ font-size:1.6rem; margin:0 0 8px 0; }
+  .hero .txt p{ margin:0 0 12px 0; color:var(--muted); }
+
+  .cta-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .cta{ background:var(--accent); color:white; padding:12px 18px; border-radius:10px; font-weight:600; border:none;
+    min-width:160px; text-align:center; cursor:pointer; }
+  .secondary{ background:#fff; border:2px solid var(--accent); color:var(--accent); }
+
+  /* Category grid */
+  .categories{ margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .cat-card{ background:var(--card); padding:14px; border-radius:10px; text-align:center; box-shadow: 0 6px 14px rgba(0,0,0,0.04); }
+  .cat-card img{ width:100%; height:120px; object-fit:cover; border-radius:8px; }
+  .cat-card h3{ margin:10px 0 6px 0; font-size:1.1rem; }
+
+  /* Product list */
+  .products{ margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .product{
+    background:var(--card); padding:12px; border-radius:10px; display:flex; gap:12px; align-items:center;
+  }
+  .product img{ width:110px; height:80px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+  .product .info{ flex:1; }
+  .product h4{ margin:0 0 6px 0; font-size:1.05rem; }
+  .product p{ margin:0 0 8px 0; color:var(--muted); font-size:0.95rem; }
+  .product .actions{ display:flex; gap:8px; align-items:center; }
+  .btn-small{ padding:8px 10px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+
+  /* Map / store info */
+  .store{ margin-top:20px; display:flex; gap:16px; align-items:flex-start; }
+  .store .map{ width:320px; height:200px; background:#eee; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#666; }
+  .store .addr{ flex:1; }
+
+  footer{ margin-top:26px; padding:18px; background:#fff; border-top:1px solid #eee; text-align:center; color:var(--muted); font-size:0.95rem; }
+
+  /* Focus styles for keyboard users */
+  a:focus, button:focus, input:focus{
+    outline:3px solid #ffd9c7; outline-offset:3px;
+  }
+
+  /* Responsive touch-size */
+  @media (max-width:480px){
+    .logo img{ width:48px; height:48px; }
+    .hero{ flex-direction:column; align-items:stretch; }
+    .search input{ font-size:1rem; padding:12px; }
+    .call-btn{ min-width:110px; padding:10px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">주요내용으로 바로가기</a>
+
+<header role="banner">
+  <div class="logo" aria-hidden="false">
+    <img src="https://images.unsplash.com/photo-1542834369-f10ebf06d3cb?auto=format&fit=crop&w=200&q=60" alt="행복빵집 로고 (빵 아이콘)">
+    <div>
+      <div style="font-size:1rem">행복빵집</div>
+      <div style="font-size:0.82rem; color:#84614f">따뜻한 빵, 정직한 재료</div>
+    </div>
+  </div>
+
+  <div class="hdr-actions" role="region" aria-label="헤더 액션">
+    <!-- 전화 바로걸기: 모바일에서 큰 CTA로 동작 -->
+    <a href="tel:+821012345678" class="call-btn" aria-label="전화 주문: 010-1234-5678">전화 주문</a>
+
+    <!-- 접근성 버튼(예: 글자 키우기/명암 전환) : JS로 보강 가능 -->
+    <button class="access-btn" id="increase-font" aria-pressed="false" title="글자 크게">A+</button>
+    <button class="access-btn" id="toggle-contrast" aria-pressed="false" title="고대비">◎</button>
+  </div>
+</header>
+
+<!-- 검색 -->
+<div class="search-wrap" role="search" aria-label="제품 검색">
+  <form class="search" onsubmit="event.preventDefault(); document.getElementById('main').scrollIntoView();">
+    <input id="q" type="search" placeholder="찾으시는 빵 이름을 입력하세요. 예: 단팥빵, 밤빵" aria-label="제품 검색 입력"/>
+    <button type="submit" aria-label="검색">검색</button>
+  </form>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=60" alt="갓 구운 빵 이미지">
+    <div class="txt">
+      <h1 id="hero-title">따뜻한 갓 구운 하루, 행복빵집</h1>
+      <p>부드럽고 소박한 맛 그대로. 전화 한 통으로 예약, 포장 또는 매장 방문이 가능합니다.</p>
+      <div class="cta-row" role="group" aria-label="주요 행동">
+        <a class="cta" href="tel:+821012345678" aria-label="지금 전화주문">지금 전화주문</a>
+        <button class="cta secondary" onclick="document.getElementById('products').scrollIntoView();" aria-label="온라인 메뉴 보기">메뉴 보기</button>
+        <a class="cta secondary" href="#store" aria-label="매장 위치 보기">매장 위치</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 카테고리 -->
+  <h2 style="margin-top:18px;">카테고리</h2>
+  <section class="categories" aria-label="제품 카테고리">
+    <article class="cat-card" tabindex="0" aria-label="식빵">
+      <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=800&q=60" alt="식빵 이미지">
+      <h3>식빵</h3>
+      <p style="color:var(--muted)">부드럽고 촉촉한 매일용 식빵</p>
+    </article>
+
+    <article class="cat-card" tabindex="0" aria-label="단과자/케이크">
+      <img src="https://images.unsplash.com/photo-1527515637460-1f37d7e1a2d3?auto=format&fit=crop&w=800&q=60" alt="케이크 이미지">
+      <h3>케이크</h3>
+      <p style="color:var(--muted)">기념일용 생크림 케이크</p>
+    </article>
+
+    <article class="cat-card" tabindex="0" aria-label="고구마/밤빵">
+      <img src="https://images.unsplash.com/photo-1606756796590-2a6d2b05d2a3?auto=format&fit=crop&w=800&q=60" alt="고구마빵 이미지">
+      <h3>고구마/밤빵</h3>
+      <p style="color:var(--muted)">달콤한 속이 가득한 빵</p>
+    </article>
+
+    <article class="cat-card" tabindex="0" aria-label="선물세트">
+      <img src="https://images.unsplash.com/photo-1604908177522-0f7c2f2f2a3f?auto=format&fit=crop&w=800&q=60" alt="선물세트 이미지">
+      <h3>선물세트</h3>
+      <p style="color:var(--muted)">정성 담은 선물 패키지</p>
+    </article>
+  </section>
+
+  <!-- 제품 목록 -->
+  <h2 style="margin-top:18px;">추천 상품</h2>
+  <section id="products" class="products" aria-label="추천 상품 목록">
+    <article class="product" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=60" alt="단팥빵">
+      <div class="info">
+        <h4>단팥빵</h4>
+        <p>겉은 바삭, 속은 달콤한 옛날 단팥빵. (1개)</p>
+        <div class="actions" role="group" aria-label="단팥빵 액션">
+          <button class="btn-small" onclick="alert('상품 정보 보기');">자세히</button>
+          <button class="btn-small" style="background:var(--accent); color:white;" onclick="alert('주문이 선택되었습니다. 전화로 최종 확인 바랍니다.');">주문</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=60" alt="크루아상">
+      <div class="info">
+        <h4>버터 크루아상</h4>
+        <p>버터 향 가득, 아침 식사로 인기 메뉴.</p>
+        <div class="actions" role="group">
+          <button class="btn-small" onclick="alert('상품 정보 보기');">자세히</button>
+          <button class="btn-small" style="background:var(--accent); color:white;" onclick="alert('주문이 선택되었습니다. 전화로 최종 확인 바랍니다.');">주문</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 더 많은 제품을 반복 -->
+  </section>
+
+  <!-- 매장 정보 -->
+  <h2 id="store" style="margin-top:22px;">매장 정보</h2>
+  <section class="store" aria-label="매장 위치 및 영업시간">
+    <div class="map" aria-hidden="true">지도 자리 (예: 구글 지도 삽입)</div>
+    <div class="addr">
+      <p style="font-weight:700; margin:0 0 6px 0;">행복빵집 본점</p>
+      <p style="margin:0 0 6px 0;">서울특별시 강남구 빵로 123</p>
+      <p style="margin:0 0 6px 0;">영업시간: 매일 08:00 – 20:00</p>
+      <p style="margin:0 0 12px 0;">전화: <a href="tel:+821012345678">010-1234-5678</a></p>
+      <div style="display:flex; gap:8px;">
+        <a class="cta" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer">길찾기</a>
+        <a class="cta secondary" href="tel:+821012345678">전화주문</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 공지 / 접근성 안내 -->
+  <section style="margin-top:20px; padding:12px; background:#fff3e6; border-radius:8px;">
+    <h3 style="margin:0 0 6px 0;">접근성 안내</h3>
+    <p style="margin:0; color:var(--muted)">이 사이트는 글자 크기 조절, 고대비 모드, 키보드 네비게이션을 지원합니다. 문제가 있으시면 전화(010-1234-5678)로 문의해주세요.</p>
+  </section>
+
+</main>
+
+<footer role="contentinfo">
+  <div>© <strong>행복빵집</strong> | 문의: <a href="tel:+821012345678">010-1234-5678</a></div>
+  <div style="margin-top:6px;">사이트 이용에 불편이 있으시면 전화로 연락 주십시오. 본 사이트는 고연령 이용자를 위해 설계되었습니다.</div>
+</footer>
+
+<!-- 간단한 접근성 스크립트: 글자 키우기 / 고대비 토글 -->
+<script>
+  (function(){
+    const body = document.body;
+    const incBtn = document.getElementById('increase-font');
+    const toggleContrast = document.getElementById('toggle-contrast');
+
+    let fontScale = 1;
+    incBtn.addEventListener('click', function(){
+      fontScale = fontScale >= 1.4 ? 1 : fontScale + 0.1;
+      body.style.fontSize = (parseFloat(getComputedStyle(document.documentElement).fontSize) * fontScale) + 'px';
+      this.setAttribute('aria-pressed', String(fontScale>1));
+    });
+
+    let high = false;
+    toggleContrast.addEventListener('click', function(){
+      high = !high;
+      if(high){
+        document.documentElement.style.setProperty('--bg','#000');
+        document.documentElement.style.setProperty('--card','#111');
+        document.documentElement.style.setProperty('--text','#fff');
+        document.documentElement.style.setProperty('--muted','#ddd');
+        document.documentElement.style.setProperty('--accent','#ffd57a');
+      } else {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--text');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--accent');
+      }
+      this.setAttribute('aria-pressed', String(high));
+    });
+
+    // 키보드용: Enter로 카드 선택시 시각적 알림 (간단한 예)
+    document.querySelectorAll('.cat-card, .product').forEach(el=>{
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); this.click ? this.click() : alert('선택: ' + (this.querySelector('h3')?.innerText || this.querySelector('h4')?.innerText)); }
+      });
+    });
+
+  })();
+</script>
+
+</body>
+</html>
